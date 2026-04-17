@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resolve.Já</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 90%;
+      height: 100px;
+      border-radius: 12px;
+      padding: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 15px;
+      width: 90%;
+      border: none;
+      border-radius: 12px;
+      background: #22c55e;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .resposta {
+      margin-top: 20px;
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 12px;
+      min-height: 50px;
+    }
+
+    .loading {
+      color: #22c55e;
+      margin-top: 10px;
+    }
+
+    .historico {
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .item {
+      background: #020617;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .limpar {
+      background: #ef4444;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Resolve.Já ⚡</h1>
+  <p>Resposta rápida, simples e direta</p>
+
+  <textarea id="pergunta" placeholder="Digite sua dúvida..."></textarea>
+
+  <button onclick="resolver()">Resolver</button>
+  <button class="limpar" onclick="limparHistorico()">Limpar histórico</button>
+
+  <div class="loading" id="loading"></div>
+  <div class="resposta" id="resposta"></div>
+
+  <div class="historico">
+    <h3>Histórico</h3>
+    <div id="lista"></div>
+  </div>
+
+  <script>
+    let historico = [];
+
+    function resolver() {
+      let pergunta = document.getElementById("pergunta").value;
+
+      if (!pergunta) {
+        alert("Digite algo primeiro!");
+        return;
+      }
+
+      document.getElementById("loading").innerText = "Pensando...";
+      document.getElementById("resposta").innerText = "";
+
+      setTimeout(() => {
+        let resposta = gerarResposta(pergunta);
+
+        document.getElementById("loading").innerText = "";
+        document.getElementById("resposta").innerText = resposta;
+
+        historico.push(pergunta);
+        atualizarHistorico();
+
+      }, 1000);
+    }
+
+    function gerarResposta(texto) {
+      return "Resposta simples: " + texto + " pode ser resolvido analisando passo a passo e mantendo foco no essencial.";
+    }
+
+    function atualizarHistorico() {
+      let lista = document.getElementById("lista");
+      lista.innerHTML = "";
+
+      historico.slice().reverse().forEach(item => {
+        let div = document.createElement("div");
+        div.className = "item";
+        div.innerText = item;
+        lista.appendChild(div);
+      });
+    }
+
+    function limparHistorico() {
+      historico = [];
+      atualizarHistorico();
+    }
+  </script>
+
+</body>
+</html>
